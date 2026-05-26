@@ -1,19 +1,17 @@
+import asyncio
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
-from app.core.database import engine, Base
 from app.api.routes import auth, artifacts, projects, search, users
 from app.services.vector import ensure_collection
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    import asyncio
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+    # Schema is managed by Alembic via entrypoint.sh — no create_all here.
     for attempt in range(10):
         try:
             await ensure_collection()

@@ -16,6 +16,7 @@ class Artifact(Base):
     schema_version: Mapped[str] = mapped_column(String(16), default="1.0")
 
     author_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    project_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("projects.id", ondelete="SET NULL"), nullable=True, index=True)
 
     title: Mapped[str] = mapped_column(String(256), nullable=False)
     summary: Mapped[str] = mapped_column(Text, nullable=False)
@@ -44,6 +45,7 @@ class Artifact(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
     author = relationship("User", back_populates="artifacts", foreign_keys=[author_id])
+    project = relationship("Project", back_populates="artifacts", foreign_keys=[project_id])
     spaces = relationship("Space", secondary=artifact_spaces, back_populates="artifacts")
     reviews = relationship("ArtifactReview", back_populates="artifact", cascade="all, delete-orphan")
     source_document = relationship("Document", back_populates="artifacts", foreign_keys=[source_document_id])

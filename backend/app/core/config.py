@@ -16,6 +16,14 @@ class Settings(BaseSettings):
     embedding_model: str = "all-MiniLM-L6-v2"
     chunk_max_tokens: int = 512
 
+    github_token: str = ""
+    github_repos: str = ""
+    collector_poll_interval_min: int = 15
+
+    @property
+    def github_repo_list(self) -> list[str]:
+        return [r.strip() for r in self.github_repos.split(",") if r.strip()]
+
     class Config:
         env_file = ".env"
         case_sensitive = False

@@ -23,3 +23,4 @@ class User(Base):
     artifacts = relationship("Artifact", back_populates="author", foreign_keys="Artifact.author_id")
     reviews = relationship("ArtifactReview", back_populates="reviewer")
     space_members = relationship("SpaceMember", back_populates="user")
+    project_members = relationship("ProjectMember", back_populates="user")
